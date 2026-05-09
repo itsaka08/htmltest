@@ -1,0 +1,137 @@
+:root {
+    --netflix-red: #E50914;
+    --bg-black: #141414;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-black);
+    color: #fff;
+    font-family: 'Roboto', sans-serif;
+    overflow-x: hidden;
+}
+
+/* 起動ロゴアニメーション */
+#splash {
+    position: fixed;
+    inset: 0;
+    background: #000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+}
+
+.splash-logo {
+    font-family: 'Bebas Neue', cursive;
+    color: var(--netflix-red);
+    font-size: 6rem;
+    animation: netflix-zoom 2.5s forwards;
+}
+
+@keyframes netflix-zoom {
+    0% { transform: scale(0.8); opacity: 0; }
+    50% { opacity: 1; }
+    100% { transform: scale(1.2); opacity: 0; }
+}
+
+/* アカウント選択画面 */
+#profile-selector {
+    position: fixed;
+    inset: 0;
+    background: var(--bg-black);
+    display: none; /* 初期は非表示。JSでflexに切り替え */
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.selector-title {
+    font-size: 3.5vw;
+    margin-bottom: 30px;
+    letter-spacing: 1px;
+}
+
+.profile-list {
+    display: flex;
+    gap: 2vw;
+    list-style: none;
+}
+
+.profile-item {
+    text-align: center;
+    cursor: pointer;
+    width: 10vw;
+    min-width: 100px;
+}
+
+.profile-icon {
+    width: 100%;
+    aspect-ratio: 1;
+    border-radius: 4px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 3rem;
+    transition: border 0.2s, transform 0.2s;
+    border: 3px solid transparent;
+}
+
+.profile-item:hover .profile-icon {
+    border: 3px solid #fff;
+    transform: scale(1.05);
+}
+
+.profile-name {
+    color: gray;
+    font-size: 1.2vw;
+    transition: color 0.2s;
+}
+
+.profile-item:hover .profile-name {
+    color: #fff;
+}
+
+/* メイン詳細画面 */
+#main-content {
+    padding: 50px 4%;
+    text-align: center;
+}
+
+.hidden {
+    display: none;
+}
+
+.hero-title {
+    font-family: 'Bebas Neue';
+    font-size: 5rem;
+    color: var(--netflix-red);
+    margin-bottom: 20px;
+}
+
+#page-desc {
+    font-size: 1.5rem;
+    margin-bottom: 30px;
+}
+
+.back-btn {
+    background: #fff;
+    border: none;
+    padding: 10px 25px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: background 0.2s;
+}
+
+.back-btn:hover {
+    background-color: rgba(255, 255, 255, 0.8);
+}

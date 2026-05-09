@@ -18,23 +18,23 @@
 
     <!-- 2. アカウント選択画面 -->
     <div id="profile-selector">
-        <h1 class="selector-title">Who's watching?</h1>
+        <h1 class="selector-title">どれを見る？</h1>
         <ul class="profile-list">
-            <li class="profile-item" onclick="showContent('About Me')">
+            <li class="profile-item" onclick="showContent('こんにちは')">
                 <div class="profile-icon" style="background-color: #3498db;">👤</div>
-                <div class="profile-name">About Me</div>
+                <div class="profile-name">こんにちは</div>
             </li>
-            <li class="profile-item" onclick="showContent('Skills')">
+            <li class="profile-item" onclick="showContent('学歴')">
                 <div class="profile-icon" style="background-color: #e67e22;">💻</div>
-                <div class="profile-name">Skills</div>
+                <div class="profile-name">学歴</div>
             </li>
-            <li class="profile-item" onclick="showContent('Projects')">
+            <li class="profile-item" onclick="showContent('資格')">
                 <div class="profile-icon" style="background-color: #2ecc71;">🎬</div>
-                <div class="profile-name">Projects</div>
+                <div class="profile-name">資格</div>
             </li>
-            <li class="profile-item" onclick="showContent('Contact')">
+            <li class="profile-item" onclick="showContent('連絡先')">
                 <div class="profile-icon" style="background-color: #9b59b6;">✉️</div>
-                <div class="profile-name">Contact</div>
+                <div class="profile-name">連絡先</div>
             </li>
         </ul>
     </div>
@@ -42,9 +42,12 @@
     <!-- 3. メインコンテンツ -->
     <div id="main-content" class="hidden">
         <h1 id="page-title" class="hero-title">Content Title</h1>
-        <p id="page-desc">
-            坂本です。Netflixのように横並びのリストなどをここに配置します。
-        </p>
+
+        <!-- JSで書き換える専用の場所 -->
+        <div id="page-desc"></div>
+
+        <!-- どのプロフィールでも共通で見せたい固定の文 -->
+        <p class="common-footer">※詳細はお問い合わせください</p>
         <button class="back-btn" onclick="goBack()">アカウント選択に戻る</button>
     </div>
 

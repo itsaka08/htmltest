@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio - Netflix Style</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <!-- CSSの読み込み -->
+    <link rel="stylesheet" href="test.css">
+</head>
+<body>
+
+    <!-- 1. 起動ロゴアニメーション -->
+    <div id="splash">
+        <div class="splash-logo">MY NAME</div>
+    </div>
+
+    <!-- 2. アカウント選択画面 -->
+    <div id="profile-selector">
+        <h1 class="selector-title">Who's watching?</h1>
+        <ul class="profile-list">
+            <li class="profile-item" onclick="showContent('About Me')">
+                <div class="profile-icon" style="background-color: #3498db;">👤</div>
+                <div class="profile-name">About Me</div>
+            </li>
+            <li class="profile-item" onclick="showContent('Skills')">
+                <div class="profile-icon" style="background-color: #e67e22;">💻</div>
+                <div class="profile-name">Skills</div>
+            </li>
+            <li class="profile-item" onclick="showContent('Projects')">
+                <div class="profile-icon" style="background-color: #2ecc71;">🎬</div>
+                <div class="profile-name">Projects</div>
+            </li>
+            <li class="profile-item" onclick="showContent('Contact')">
+                <div class="profile-icon" style="background-color: #9b59b6;">✉️</div>
+                <div class="profile-name">Contact</div>
+            </li>
+        </ul>
+    </div>
+
+    <!-- 3. メインコンテンツ -->
+    <div id="main-content" class="hidden">
+        <h1 id="page-title" class="hero-title">Content Title</h1>
+        <p id="page-desc">
+            坂本です。Netflixのように横並びのリストなどをここに配置します。
+        </p>
+        <button class="back-btn" onclick="goBack()">アカウント選択に戻る</button>
+    </div>
+
+    <!-- JavaScriptの読み込み（必ずbodyの最後に置く） -->
+    <script src="test.js"></script>
+</body>
+</html>

@@ -1,42 +1,67 @@
-// 要素の取得
 const splash = document.getElementById('splash');
 const selector = document.getElementById('profile-selector');
 const main = document.getElementById('main-content');
 const pageTitle = document.getElementById('page-title');
-const pageDesc = document.getElementById('page-desc'); // 説明文の要素を取得
+const pageDesc = document.getElementById('page-desc');
 
-// ★ ここに表示したい内容をまとめて定義します
+// プロフィールごとのデータ
 const contentData = {
-    'こんにちは': '何書けばいいでしょうか',
-    '学歴': '20XX年 〇〇高校 卒業<br>20XX年 〇〇大学 入学、プログラミングに目覚める。',
-    '資格': '・ITパスポート<br>・基本情報技術者試験<br>・TOEIC 700点',
-    '連絡先': 'お問い合わせはTwitter(@your_id)またはメール(example@gmail.com)までお願いします。'
+    'こんにちは': 'みつかったー',
+    '学歴': '2016年 咸陽小学校卒業。<br>2019年片島中学校卒業。<br>2022年宿毛高校卒業。<br>2025年龍馬学園卒業。',
+    '資格': '・基本情報技術者試験<br>・応用情報技術者試験',
+    '連絡先': 'お仕事の依頼やご相談は、<br>メール：example@gmail.com までお気軽にどうぞ。'
 };
 
-// 1. ページ読み込み完了時の処理
+// 1. スプラッシュ画面の制御
 window.addEventListener('DOMContentLoaded', () => {
-    // 2.5秒間ロゴを見せてからアカウント選択画面を表示
     setTimeout(() => {
         splash.style.display = 'none';
         selector.style.display = 'flex';
     }, 2500);
 });
 
-// 2. アカウント（プロフィール）をクリックした時
+// 2. プロフィール選択時の処理
 function showContent(category) {
+    // 選択画面を隠してメインを表示
     selector.style.display = 'none';
     main.classList.remove('hidden');
+    
+    // 内容を書き換え
     pageTitle.innerText = category;
-
-    // ★ 説明文を書き換え（HTMLタグを使えるようにinnerHTMLを使います）
     if (contentData[category]) {
         pageDesc.innerHTML = contentData[category];
     } else {
-        pageDesc.innerText = 'コンテンツを準備中です。';
+        pageDesc.innerText = 'デジタル体験の深淵へようこそ。';
     }
+
+    // 演出としてページ最上部へ
+    window.scrollTo(0, 0);
 }
 
-// 3. アカウント選択に戻る
+
+function playPreview(element) {
+    const preview = element.querySelector('.video-preview');
+    
+    // もし動画(videoタグ)を使う場合はここで preview.play() を実行
+    // 今回は色をアニメーションさせて「動いている感」を出します
+    preview.style.animation = 'previewGradient 2s infinite alternate';
+}
+
+function stopPreview(element) {
+    const preview = element.querySelector('.video-preview');
+    preview.style.animation = 'none';
+}
+
+// CSS側に追加するアニメーション
+const style = document.createElement('style');
+style.innerHTML = `
+@keyframes previewGradient {
+    0% { filter: hue-rotate(0deg) brightness(1); }
+    100% { filter: hue-rotate(45deg) brightness(1.5); }
+}`;
+document.head.appendChild(style);
+
+// 3. プロフィール選択に戻る
 function goBack() {
     main.classList.add('hidden');
     selector.style.display = 'flex';

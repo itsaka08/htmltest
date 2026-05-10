@@ -5,15 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>My Portfolio - Netflix Style</title>
     <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
-    <!-- CSSの読み込み -->
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="test.css">
 </head>
 <body>
 
     <!-- 1. 起動ロゴアニメーション -->
     <div id="splash">
-        <div class="splash-logo">MY NAME</div>
+        <div class="splash-logo">My Profile</div>
     </div>
 
     <!-- 2. アカウント選択画面 -->
@@ -39,19 +38,56 @@
         </ul>
     </div>
 
-    <!-- 3. メインコンテンツ -->
+    <!-- 3. メインコンテンツ（Netflix風レイアウト） -->
     <div id="main-content" class="hidden">
-        <h1 id="page-title" class="hero-title">Content Title</h1>
+        <!-- ナビゲーション -->
+        <nav class="navbar">
+            <h1 class="logo">My Profile</h1>
+            <ul class="nav-links">
+                <li onclick="goBack()" class="nav-item back-link">← プロフィール切替</li>
+                <li class="nav-item">ホーム</li>
+                <li class="nav-item">スキル</li>
+                <li class="nav-item">作品集</li>
+            </ul>
+        </nav>
 
-        <!-- JSで書き換える専用の場所 -->
-        <div id="page-desc"></div>
+        <!-- ヒーローセクション -->
+        <header class="hero">
+            <div class="hero-content">
+                <h2 id="page-title" class="hero-title">FULLSTACK DEVELOPER</h2>
+                <div id="page-desc" class="hero-description">
+                    <!-- JSで書き換え -->
+                </div>
+                <div class="hero-buttons">
+                    <button class="play-btn">▶ お問い合わせ</button>
+                    <button class="info-btn">ⓘ 詳細情報</button>
+                </div>
+            </div>
+        </header>
 
-        <!-- どのプロフィールでも共通で見せたい固定の文 -->
-        <p class="common-footer">※詳細はお問い合わせください</p>
-        <button class="back-btn" onclick="goBack()">アカウント選択に戻る</button>
+        <!-- コンテンツ行（スキルカード） -->
+        <section class="row">
+            <h3 class="row-title">My Skills</h3>
+            <!-- スキル行のカード部分を以下のように書き換え -->
+                <div class="card-container">
+                    <div class="card" onmouseenter="playPreview(this)" onmouseleave="stopPreview(this)">
+                        <div class="card-content">HTML / CSS</div>
+                        <!-- ホバー時に表示されるプレビュー層 -->
+                        <div class="video-preview"></div> 
+                    </div>
+                    <div class="card" onmouseenter="playPreview(this)" onmouseleave="stopPreview(this)">
+                        <div class="card-content">JavaScript</div>
+                        <div class="video-preview"></div>
+                    </div>
+                    <!-- 他のカードも同様に -->
+                </div>
+        </section>
+
+        <footer class="common-footer">
+            <p>© 2026 My Profile Portfolio. All rights reserved.</p>
+        </footer>
     </div>
 
-    <!-- JavaScriptの読み込み（必ずbodyの最後に置く） -->
     <script src="test.js"></script>
 </body>
 </html>
